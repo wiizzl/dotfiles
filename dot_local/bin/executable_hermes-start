@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+
+config="$HOME/.config/hermes"
+
+TAILNET="$(tailscale status --json | sed -n 's/.*"MagicDNSSuffix": "\([^"]\+\)".*/\1/p' | head -n1)"
+if [[ -z "$TAILNET" ]]; then
+  echo "Tailscale is not connected" >&2
+  exit 1
+fi
+export TAILNET
+
+if [[ ! -f "$config/.env" ]]; then
+  (
+    umask 077
+    cat >"$config/.env" <<EOF
+HERMES_DASHBOARD_BASIC_AUTH_USERNAME=admin
+HERMES_DASHBOARD_BASIC_AUTH_PASSWORD=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
+HERMES_DASHBOARD_BASIC_AUTH_SECRET=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
+EOF
+  )
+fi
+
+exec podman run --name hermes --replace --rm --detach \
+  --cgroups=split --sdnotify=conmon --pull=newer \
+  --shm-size=1g --memory=4g --cpus=2 \
+  --env TAILNET --env HERMES_MANAGED_DIR=/opt/managed --env-file "$config/.env" \
+  --volume "$config/config.yaml:/opt/managed/config.yaml:ro,Z" --volume hermes:/opt/data \
+  --publish 127.0.0.1:9120:9120 \
+  docker.io/nousresearch/hermes-agent:latest gateway run

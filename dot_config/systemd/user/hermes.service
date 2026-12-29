@@ -1,0 +1,18 @@
+[Unit]
+Description=Hermes Agent
+
+[Service]
+Type=notify
+NotifyAccess=all
+Delegate=yes
+KillMode=mixed
+ExecStart=%h/.local/bin/hermes-start
+ExecStartPost=-/usr/bin/timeout 30 /usr/bin/tailscale serve --service=svc:hermes --https=443 127.0.0.1:9120
+ExecStop=/usr/bin/podman stop --ignore --time 30 hermes
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=15min
+TimeoutStopSec=60
+
+[Install]
+WantedBy=default.target
