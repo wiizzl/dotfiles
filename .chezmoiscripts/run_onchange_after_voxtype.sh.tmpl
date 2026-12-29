@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-# hash: {{ include "dot_config/voxtype/config.toml" | sha256sum }}
+# hash: {{ includeTemplate "dot_config/voxtype/config.toml.tmpl" . | sha256sum }}
 
 command -v voxtype >/dev/null || exit 0
 

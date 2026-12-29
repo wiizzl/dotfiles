@@ -10,7 +10,7 @@ max_duration_secs = 120
 keep_failed_recordings = false
 
 [whisper]
-model = "large-v3-turbo"
+model = {{ if glob "/sys/class/power_supply/BAT*" }}"small"{{ else }}"large-v3-turbo"{{ end }}
 language = "fr"
 translate = false
 flash_attention = true
