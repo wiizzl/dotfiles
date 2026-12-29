@@ -6,16 +6,20 @@
 
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+Shift+Space" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
+"Mod+Escape" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+
 "Mod+Ctrl+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Ctrl+E" = { action = "spawn noctalia msg panel-toggle launcher /emo", repeat = false }
+
 "Mod+Shift+D" = { action = "spawn voxtype record toggle", repeat = false }
 "Mod+Ctrl+D" = { action = "spawn noctalia msg panel-toggle thaer99ob/default-apps:manager", repeat = false }
+
 "Mod+Shift+W" = { action = "spawn noctalia msg panel-toggle wallpaper", repeat = false }
 "Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser", repeat = false }
+
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+Ctrl+S" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
 "Mod+Shift+P" = { action = "spawn noctalia msg color-pick", repeat = false }
-"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+Q" = { action = "window-kill", repeat = false }
@@ -25,7 +29,10 @@
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+V" = { action = "window-toggle-floating", repeat = false }
+
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+Tab" = { action = "overview-toggle spread", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 
 "Mod+Shift+V" = { action = "workspace-set-layout toggle dwindle scrolling", repeat = false }
 "Mod+S" = { action = "layout-toggle-split", repeat = false }
