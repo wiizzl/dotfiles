@@ -2,22 +2,33 @@
 set -euo pipefail
 
 command -v flatpak >/dev/null || exit 0
-
+{{ if eq .profile "work" }}
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak remote-add --user --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo
+{{- else }}
 for repo in /etc/flatpak/remotes.d/*.flatpakrepo; do
   flatpak remote-add --user --if-not-exists "$(basename "$repo" .flatpakrepo)" "$repo"
 done
+{{- end }}
 
 flatpak install --user --noninteractive --or-update flathub \
 {{- if get . "bitwarden_ssh" }}
   com.bitwarden.desktop \
 {{- end }}
   com.usebruno.Bruno \
-  org.onlyoffice.desktopeditors \
+{{- if ne .profile "work" }}
   org.localsend.localsend_app \
-  dev.vencord.Vesktop
+  dev.vencord.Vesktop \
+{{- end }}
+  org.onlyoffice.desktopeditors
 
 flatpak install --user --noninteractive --or-update flatpark \
+{{- if eq .profile "work" }}
+  io.github.danieldaeschle.RustyTeams \
+{{- end }}
   io.github.shayanabbas1.dbdelve
 
 flatpak override --user --talk-name=org.kde.StatusNotifierWatcher
+{{- if ne .profile "work" }}
 flatpak override --user --filesystem=home dev.vencord.Vesktop
+{{- end }}

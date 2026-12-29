@@ -1,5 +1,11 @@
 function sysup
+{{- if eq .profile "work" }}
+  sudo apt update
+  sudo apt full-upgrade -y
+  sudo apt autoremove --purge -y
+{{- else }}
   sudo bootc upgrade
+{{- end }}
 {{ if ne .profile "dev" }}
   flatpak update -y
   flatpak uninstall --unused -y

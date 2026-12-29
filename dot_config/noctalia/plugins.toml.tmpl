@@ -4,8 +4,10 @@ enabled = [
   "noctalia/wallhaven",
   "noctalia/notes",
   "noctalia/timer",
+{{- if ne .profile "work" }}
   "gabedunn/voxtype",
   "barrulus/umbriel-shaders",
+{{- end }}
 ]
 
 [plugin_settings."thaer99ob/default-apps"]
@@ -24,9 +26,11 @@ panel_open_near_click = true
 
 [plugin_settings."noctalia/timer"]
 alarm_duration = 5
+{{- if ne .profile "work" }}
 
 [plugin_settings."gabedunn/voxtype"]
 osd_enabled = true
 
 [plugin_settings."barrulus/umbriel-shaders"]
 shaders_placement = "attached"
+{{- end }}

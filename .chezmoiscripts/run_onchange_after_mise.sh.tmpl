@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 # hash: {{ include "dot_config/mise/conf.d/default.toml" | sha256sum }}
+{{- if eq .profile "work" }}
+# work hash: {{ include "dot_config/mise/conf.d/work.toml" | sha256sum }}
+{{- end }}
 
 command -v mise >/dev/null || exit 0
 
