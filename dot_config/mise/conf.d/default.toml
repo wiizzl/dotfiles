@@ -25,3 +25,11 @@ tealdeer = "latest"
 claude = "latest"
 opencode = "latest"
 "npm:t3" = "latest"
+
+kubectl = "latest"
+sofka = "latest"
+helm = "latest"
+flux2 = "latest"
+
+sops = "latest"
+age = "latest"
