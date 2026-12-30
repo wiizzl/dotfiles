@@ -4,11 +4,27 @@ enabled = [
   "noctalia/wallhaven",
   "noctalia/notes",
   "noctalia/timer",
+  "wiizzl/umbriel-screens",
 {{- if ne .profile "work" }}
   "gabedunn/voxtype",
   "barrulus/umbriel-shaders",
 {{- end }}
 ]
+
+[[plugins.source]]
+name = "official"
+kind = "git"
+location = "https://github.com/noctalia-dev/official-plugins"
+
+[[plugins.source]]
+name = "community"
+kind = "git"
+location = "https://github.com/noctalia-dev/community-plugins"
+
+[[plugins.source]]
+name = "wiizzl"
+kind = "git"
+location = "https://github.com/wiizzl/noctalia-plugins"
 
 [plugin_settings."thaer99ob/default-apps"]
 manager_placement = "attached"
@@ -26,6 +42,9 @@ panel_open_near_click = true
 
 [plugin_settings."noctalia/timer"]
 alarm_duration = 5
+
+[plugin_settings."wiizzl/umbriel-screens"]
+panel_placement = "attached"
 {{- if ne .profile "work" }}
 
 [plugin_settings."gabedunn/voxtype"]
