@@ -28,7 +28,6 @@ flatpak install --user --noninteractive --or-update flatpark \
 {{- end }}
   io.github.shayanabbas1.dbdelve
 
-flatpak override --user --talk-name=org.kde.StatusNotifierWatcher
 {{- if ne .profile "work" }}
 flatpak override --user --filesystem=home dev.vencord.Vesktop
 {{- end }}
