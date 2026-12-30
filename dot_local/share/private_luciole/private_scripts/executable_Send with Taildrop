@@ -2,7 +2,7 @@
 [ "$#" -gt 0 ] || exit 0
 
 if [ ! -t 0 ]; then
-  exec kitty --title Taildrop -- "$0" "$@"
+  exec foot --title Taildrop -- "$0" "$@"
 fi
 
 fail() {
