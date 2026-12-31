@@ -5,4 +5,7 @@ CLAUDE_CONFIG_DIR=${HOME}/.config/claude
 T3CODE_HOME=${HOME}/.config/t3code
 {{- if get . "bitwarden_ssh" }}
 SSH_AUTH_SOCK={{ template "bitwarden-ssh-agent-sock" . }}
+{{- if eq .profile "work" }}
+TELEPORT_ADD_KEYS_TO_AGENT=no
+{{- end }}
 {{- end }}
