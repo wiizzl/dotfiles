@@ -29,3 +29,7 @@ README.md
 {{- else }}
 .config/mise/conf.d/work.toml
 {{- end }}
+
+{{- if not (and (eq .profile "work") (get . "bitwarden_ssh")) }}
+.config/systemd/user/ssh-agent.socket
+{{- end }}
