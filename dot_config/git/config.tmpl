@@ -84,5 +84,13 @@
 [url "git@github.com:"]
 	insteadOf = gh:
 
+{{- if ne .profile "work" }}
 [url "git@gitlab.com:"]
 	insteadOf = gl:
+{{- else }}
+[credential "https://gitlab.smartpanda-network.fr"]
+	helper = "!mise -C ~ x -- glab auth git-credential"
+
+[url "https://gitlab.smartpanda-network.fr/"]
+	insteadOf = gl:
+{{- end }}
