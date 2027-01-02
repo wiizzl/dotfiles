@@ -15,7 +15,6 @@
       "helium.browser.zen_mode" true
       "helium.browser.zen_mode_top_chrome_pinned" true
       "helium.completed_onboarding" true
-      "helium.services.schema_version" 1
       "helium.services.user_consented" true -}}
 {{-   $prefs = setValueAtPath $path $value $prefs -}}
 {{- end -}}
